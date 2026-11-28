@@ -117,14 +117,14 @@ In this section, I will explain how to actually use the template, features it ha
 This section has a bank of the libraries you'll be using so when writing code you know what you can call and where.
 
 ### Motor brake modes library
-The referenced "brake modes" are part of a pros class, you will always use one of the following as your buttons:\
+The referenced "brake modes" are part of a pros class, you will always use one of the following as your brake modes:\
 `pros::E_MOTOR_BRAKE_HOLD`\
 `pros::E_MOTOR_BRAKE_BRAKE`\
 `pros::E_MOTOR_BRAKE_COAST`\
 These will be used in the [motor.set_brake_mode function](#motorset_brake_mode-function).
 
 ### Pros controller button library
-The referenced "buttons" are part of a pros class, you will always use one of the following as your buttons:\
+The referenced "buttons" are part of a pros class, you will always use one of the following as your buttons on the controller:\
 `pros::E_CONTROLLER_DIGITAL_UP`\
 `pros::E_CONTROLLER_DIGITAL_DOWN`\
 `pros::E_CONTROLLER_DIGITAL_LEFT`\
@@ -166,7 +166,7 @@ The referenced "tracking wheel types" are as follows:\
 These will be used in [autonomous sensor definitions](#defining-autonomous-sensors) for your tracking wheels.
 
 ## Functions you'll use
-The referenced functions are functions which will handle things for you. ensuring you understand them is crucial.
+The referenced functions are functions which will handle things for you. Ensuring you understand them is crucial.
 
 ### motor.move function
 The motor.move function is a function which tells motors to move based off a signed input from the domain of -127 to 127. The function requires you to write the name of the motor before being followed by `.move(n)` (where `-127<=n<=127`). Some examples are
