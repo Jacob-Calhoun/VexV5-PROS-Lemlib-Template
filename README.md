@@ -311,8 +311,7 @@ pros::MotorGroup drivetrainLeft({-4,-8,-3}, pros::v5::MotorGearset::green);
 pros::MotorGroup drivetrainRight({12,9,18}, pros::v5::MotorGearset::green);
 ```
 \
-**Note:** There are more examples which may end up with this configuration, these are not the only way that these happen.\
-\
+**Note:** There are more examples which may end up with these configurations, these are not the only way that these happen.\
 
 ## Downloading code
 To download code, first grab a download cord and plug it into your brain (or a paired controller) and your computer, ensure that the brain/controller are turned on for this. When downloading code, we can use the terminal, if you don't have a terminal open, go to "Terminal" and click "New terminal", now type `pros mu`, if you got no errors, your code is downloaded onto the brain! Now that the code is downloaded, it should default to slot 1, on the brain navigate to "programs" and click the program in the first slot, then click "run". Your brain should show you a long list of "None","N/A 1", "N/A 2", etc—this will eventually be your autonomous selector—click A on your controller to continue into driver control.
@@ -330,11 +329,11 @@ This section will focus on motors and what you can do with them, extra coding op
 ### Define your motors
 Now let's define some motors. Navigate back to `globals.hpp` and find the motor lines similar to\
 `extern pros::Motor Motor1;`\
-**Explanation:** This is a motor declaration[^4]. It follows a similar declaration format to the drivetrain. Unlike the drivetrain, we declare a single motor rather than a motor group. `extern pros::Motor` tells us that this is a motor which will be defined elsewhere. `Motor1` is the name of our declared motor.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This is a motor declaration[^4]. It follows a similar declaration format to the drivetrain. Unlike the drivetrain, we declare a single motor rather than a motor group. `extern pros::Motor` tells us that this is a motor which will be defined elsewhere. `Motor1` is the name of our declared motor.\
 \
 To start, let's change the motor's name from `Motor1` to something on your robot, try replacing it with `lift`, `claw`, `intake`, or whatever else you may have. Now navigate back to the `globals.cpp` file and find the line that looks like\
 `pros::Motor Motor1(1, pros::v5::MotorGearset::green);`\
-**Explanation:** This is a motor definition. It follows a similar definition format to the drivetrain. Unlike the drivetrain, we're defining a single motor rather than multiple. `pros::Motor` tells us that this is a motor, and `Motor1` is the name of our defined motor. `1` is the motor's port number. `pros::v5::MotorGearset::green` specifies the motor's cartridge (55-watt motors are considered green).\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This is a motor definition. It follows a similar definition format to the drivetrain. Unlike the drivetrain, we're defining a single motor rather than multiple. `pros::Motor` tells us that this is a motor, and `Motor1` is the name of our defined motor. `1` is the motor's port number. `pros::v5::MotorGearset::green` specifies the motor's cartridge (55-watt motors are considered green).\
 \
 This also follows the same format, but we only write a number like `1`/`-1` rather than `{1}`/`{-1}`. Continue on by changing the `Motor1` name to match whatever you wrote in your `globals.hpp` file and give it the port number to that part of your robot. Then make sure your motor gearset matches the motor cartridge you're using.\
 **Example:**
@@ -360,7 +359,7 @@ Now let's give it a brake mode using the [motor.set_brake_mode function](#motors
     Motor4.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
     Motor5.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
 ```
-**Explanation:** This section is referring to our template motors, notice how they are using the name to call the function. Because we changed the name of the motor in the definition and declaration, we also have to change it wherever else it's mentioned.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This section is referring to our template motors, notice how they are using the name to call the function. Because we changed the name of the motor in the definition and declaration, we also have to change it wherever else it's mentioned.\
 \
 We're going to rename `Motor1` to our chosen name and pick a new brake mode from the [brake modes library](#motor-brake-modes-library), for our example, we'll pick one for each option (if you're following with your own choices, you can use any combination), so our new code will look like this:
 ```
@@ -426,11 +425,11 @@ Helper functions are extremely important. They allow us to tell the robot what t
 \
 Let's start by declaring a helper function. Navigate to `helpers.hpp` and find the line which says\
 `void motorHelper1(const bool forward, const bool backward, const float speed);`\
-**Explanation:** This is a helper function declaration included in the template. It serves to show you the structure of helper functions and how you'll write them. In the case of motor helper functions, they'll normally be structured to take two button inputs (in our case they're the forward and backward parameters) and one speed value (in our case it's called speed). As stated before, declarations tell the computer that this function exists somewhere. Special to the case of functions, though, it also tells the computer what parameters (things like `const bool forward`) the function expects, the parameter types (like `bool` and `float`), and the parameter names (like `forward`,`backward`, and `speed`).\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This is a helper function declaration included in the template. It serves to show you the structure of helper functions and how you'll write them. In the case of motor helper functions, they'll normally be structured to take two button inputs (in our case they're the forward and backward parameters) and one speed value (in our case it's called speed). As stated before, declarations tell the computer that this function exists somewhere. Special to the case of functions, though, it also tells the computer what parameters (things like `const bool forward`) the function expects, the parameter types (like `bool` and `float`), and the parameter names (like `forward`,`backward`, and `speed`).\
 \
 Change the name of this helper function to something fitting for what your declared motor is going to do, something like `liftControls`,`clawControls`, or `intakeControls`. Then we need to make sure the parameters make sense, ask "does this motor move your part forward/backward, up/down, in/out, open/close, etc?" Once you've decided, change the names of `forward` and `backward` to match your function. Then navigate to your `helpers.cpp` and find the line that looks like\
 `void motorHelper1(const bool forward, const bool backward, const float speed) {`\
-**Explanation:** This is the helper function's matching definition. Notice it has the same name and contains the same parameter types in the same order as the original declaration, this is what allows the computer to recognize them as the same function. They work together to tell the computer what this function is (declaration) and what it does (definition). We need to make sure we do the same thing and replicate our new name and function parameter names. Finally, the opening curly brackets (This: "{") tell the computer that everything between it and the closing curly bracket (This: "}") is part of our function's code.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This is the helper function's matching definition. Notice it has the same name and contains the same parameter types in the same order as the original declaration, this is what allows the computer to recognize them as the same function. They work together to tell the computer what this function is (declaration) and what it does (definition). We need to make sure we do the same thing and replicate our new name and function parameter names. Finally, the opening curly brackets (This: "{") tell the computer that everything between it and the closing curly bracket (This: "}") is part of our function's code.\
 \
 Change the name from `motorHelper1` to match the name in your `helpers.hpp` folder, then change the `forward`/`backward` to the new names you picked in your `helpers.hpp`. Some examples are as follows:\
 **1. Lift system which moves up/down**
@@ -458,7 +457,7 @@ In helpers.cpp:
 \
 Once you've finished that, you're going to scroll further down in your `helpers.cpp` file until you find the `motorControls` function, which should look like\
 `void motorControls(const struct motorControlOptions& options, const struct motorSpeedOptions& speedOptions) {`\
-**Explanation:** This is the larger motorControls function just to keep later things grouped into one area, you should never touch its definition line (the one above). The function parameters may be new to you, a structure (struct) is a large blueprint which allows us to input multiple related values and assign them defaults. More details on structs will be found later on.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This is the larger motorControls function just to keep later things grouped into one area, you should never touch its definition line (the one above). The function parameters may be new to you, a structure (struct) is a large blueprint which allows us to input multiple related values and assign them defaults. More details on structs will be found later on.\
 \
 Inside of it, you should find something similar to the following:
 ```
@@ -468,7 +467,7 @@ motorHelper1(
     speedOptions.NA1
 );
 ```
-**Explanation:** This is where we call the motorHelper1 function that we've just customized to our own liking. While formatted on multiple lines, you can imagine it as if the parameters were all on one line. As stated earlier, parameters one and two were buttons, so what is happening here is as follows: we pull `options.NA1` from the struct (which will eventually be renamed and assigned a button on the controller) and pass it into the buttonStatus function, the buttonStatus function will then return a boolean[^3] value based on the state of the button. We then repeat these steps for the second parameter. The third parameter doesn't require the buttonStatus function because it's a speed value.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This is where we call the motorHelper1 function that we've just customized to our own liking. While formatted on multiple lines, you can imagine it as if the parameters were all on one line. As stated earlier, parameters one and two were buttons, so what is happening here is as follows: we pull `options.NA1` from the struct (which will eventually be renamed and assigned a button on the controller) and pass it into the buttonStatus function, the buttonStatus function will then return a boolean[^3] value based on the state of the button. We then repeat these steps for the second parameter. The third parameter doesn't require the buttonStatus function because it's a speed value.\
 \
 This must be renamed to the same name as your new function, to do this, simply replace `motorHelper1` with your new function name. This will be where your function is called and soon will run a program. But for now, you've made a helper function!
 **Example:**
@@ -547,7 +546,7 @@ void intakeControls(const bool in, const bool out, const float speed) {
     intake.brake();
 }
 ```
-**Explanation:** Notice what's happening here, we're asking if our function parameters are true or false. The `if (in)` line asks if the `in` boolean (our button's status) is set to true or false. If it is, then it tells the motor to spin, crucially, the `return;` line keeps the other code from running. Right now, the return line is mostly used to avoid the `intake.brake();` line, keeping our motor from immediately stopping.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** Notice what's happening here, we're asking if our function parameters are true or false. The `if (in)` line asks if the `in` boolean (our button's status) is set to true or false. If it is, then it tells the motor to spin, crucially, the `return;` line keeps the other code from running. Right now, the return line is mostly used to avoid the `intake.brake();` line, keeping our motor from immediately stopping.\
 **Notice:** Again, your code may look slightly different or have different names, that's okay. However, if your code isn't working as desired, follow the example's steps.\
 \
 Now you've written a simple program inside your helper function! But to make it run, we have to define motor controls.\
@@ -613,7 +612,7 @@ struct motorControlOptions {
     std::optional<pros::controller_digital_e_t> NA12 = std::nullopt;
 };
 ```
-**Explanation:** Remember those `options.NA1`/`options.NA2` lines from the helpers.cpp file? This is where they come from. This is a structure (when we make them, we only write struct) and it allows us to create a large input of multiple data types, these values are called members. In our case, all of these data types are the same because they're all going to be buttons. The `= std::nullopt` tells us that the value will be defaulted to nothing unless we tell it otherwise. In a moment, we'll overwrite the default with controller buttons.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** Remember those `options.NA1`/`options.NA2` lines from the helpers.cpp file? This is where they come from. This is a structure (when we make them, we only write struct) and it allows us to create a large input of multiple data types, these values are called members. In our case, all of these data types are the same because they're all going to be buttons. The `= std::nullopt` tells us that the value will be defaulted to nothing unless we tell it otherwise. In a moment, we'll overwrite the default with controller buttons.\
 **Note:** For these, we can similarly delete and add more as needed, though, any that are deleted need to be removed everywhere. (Hint: `main.cpp` and `helpers.cpp` both have references to `NA1` through `NA6`).\
 \
 These will soon be our new controls for our intake helper function. To do this, move back to `helpers.cpp` and scroll down to the `motorControls` function, you should see something like:
@@ -640,7 +639,7 @@ void motorControls(const struct motorControlOptions& options, const struct motor
     [Other code here]
 }
 ```
-**Explanation:** You know our `intakeControls` function and how we declared a boolean named `in` and then called it? We're doing something very similar here. Structures (structs) have many related variables, so writing only the structure's name when calling it wouldn't be useful. To call the specific values of the struct, we call the struct by name (our struct names are `options` and `speedOptions`) and then put a period and the specific struct value we're calling. In our case, the 2 struct values we're calling for our intake helper function are the `intakeIn` button and `intakeOut` button. Putting the notation together, we get `options.intakeIn` and `options.intakeOut`.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** You know our `intakeControls` function and how we declared a boolean named `in` and then called it? We're doing something very similar here. Structures (structs) have many related variables, so writing only the structure's name when calling it wouldn't be useful. To call the specific values of the struct, we call the struct by name (our struct names are `options` and `speedOptions`) and then put a period and the specific struct value we're calling. In our case, the 2 struct values we're calling for our intake helper function are the `intakeIn` button and `intakeOut` button. Putting the notation together, we get `options.intakeIn` and `options.intakeOut`.\
 \
 You've now told your code which values to use through more clarified naming conventions! However, the controls haven't actually been defined yet. To do this, go your `main.cpp` file and scroll until you find the `motorControls` function in main, it should look as follows:
 ```
@@ -704,7 +703,7 @@ motorControls({
     .NA3 = 127
 });
 ```
-**Explanation:** Earlier, we made `intakeIn` and `intakeOut` part of our struct, now we need to tell our function that they're going to be buttons in the controller (remember earlier we saw that they're all defaulted to `std::nullopt`). Also notice how only up to `.NA6` is written, earlier you saw that the struct has up to `.NA12`. The reasoning is that the struct has defaults already given, so if you delete `.NA3` through `.NA6` everything would still work since they were also defaulted to `std::nullopt` in the struct definition. Similarly to the extra motor helper functions (`motorHelper2` and `motorHelper3`), if you don't use these other NA values, they can be deleted in the struct definition (Hint: The large code block in helpers.hpp is the struct definition, struct definitions are different and go in header files).\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** Earlier, we made `intakeIn` and `intakeOut` part of our struct, now we need to tell our function that they're going to be buttons in the controller (remember earlier we saw that they're all defaulted to `std::nullopt`). Also notice how only up to `.NA6` is written, earlier you saw that the struct has up to `.NA12`. The reasoning is that the struct has defaults already given, so if you delete `.NA3` through `.NA6` everything would still work since they were also defaulted to `std::nullopt` in the struct definition. Similarly to the extra motor helper functions (`motorHelper2` and `motorHelper3`), if you don't use these other NA values, they can be deleted in the struct definition (Hint: The large code block in helpers.hpp is the struct definition, struct definitions are different and go in header files).\
 \
 Now download it and test it! Does holding your first [button](#pros-controller-button-library) move it forward/up/in and your second [button](#pros-controller-button-library) moves it backward/down/out? If so, you've successfully coded a working helper function with defined controls!
 >[!NOTE]
@@ -842,11 +841,11 @@ This section will focus on motors and what you can do with them, extra coding op
 ### Define your motor groups
 Now let's define some motor groups. Navigate back to `globals.hpp` and find the motor group lines similar to\
 `extern pros::MotorGroup MotorGroup1;`\
-**Explanation:** This is a motor group declaration[^4]. It follows a similar declaration format to the drivetrain. `extern pros::MotorGroup` tells us that this is a motor group which will be defined elsewhere. `MotorGroup1` is the name of our declared motor group.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This is a motor group declaration[^4]. It follows a similar declaration format to the drivetrain. `extern pros::MotorGroup` tells us that this is a motor group which will be defined elsewhere. `MotorGroup1` is the name of our declared motor group.\
 \
 To start, let's change the motor group's name from `MotorGroup1` to something on your robot, try replacing it with `lift`, `claw`, `intake`, or whatever else you may have. Now navigate back to the `globals.cpp` file and find the line that looks like\
 `pros::MotorGroup MotorGroup1(1, pros::v5::MotorGearset::green);`\
-**Explanation:** This is a motor group definition. It follows a similar definition format to the drivetrain. `pros::MotorGroup` tells us that this is a motor group, and `MotorGroup1` is the name of our defined motor. `{1,1}` are the motor group's port numbers. When assigning ports, remember that motors in pairs could spin opposite ways, you'll likely need to make one negative. `pros::v5::MotorGearset::green` specifies the motor group's cartridge (55-watt motors are considered green), cartridges should be the same for your entire motor group.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This is a motor group definition. It follows a similar definition format to the drivetrain. `pros::MotorGroup` tells us that this is a motor group, and `MotorGroup1` is the name of our defined motor. `{1,1}` are the motor group's port numbers. When assigning ports, remember that motors in pairs could spin opposite ways, you'll likely need to make one negative. `pros::v5::MotorGearset::green` specifies the motor group's cartridge (55-watt motors are considered green), cartridges should be the same for your entire motor group.\
 \
 Continue on by changing the `MotorGroup1` name to match whatever you wrote in your `globals.hpp` file and give it the port numbers to that part of your robot. Then make sure your motor gearset matches the motor cartridge you're using for your motor group.\
 **Example:**
@@ -872,7 +871,7 @@ Now let's give it a brake mode using the [motorGroup.set_brake_mode function](#m
     MotorGroup4.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
     MotorGroup5.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
 ```
-**Explanation:** This section is referring to our template motor groups, notice how they are using the name to call the function. Because we changed the name of the motor group in the definition and declaration, we also have to change it wherever else it's mentioned.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This section is referring to our template motor groups, notice how they are using the name to call the function. Because we changed the name of the motor group in the definition and declaration, we also have to change it wherever else it's mentioned.\
 \
 We're going to rename `MotorGroup1` to our chosen name and pick a new brake mode from the [brake modes library](#motor-brake-modes-library), for our example, we'll pick one for each option (if you're following with your own choices, you can use any combination), so our new code will look like this:
 ```
@@ -938,11 +937,11 @@ Helper functions are extremely important. They allow us to tell the robot what t
 \
 Let's start by declaring a helper function. Navigate to `helpers.hpp` and find the line which says\
 `void motorGroupHelper1(const bool forward, const bool backward, const float speed);`\
-**Explanation:** This is a helper function declaration included in the template. It serves to show you the structure of helper functions and how you'll write them. In the case of motor group helper functions, they'll normally be structured to take two button inputs (in our case they're the forward and backward parameters) and one speed value (in our case it's called speed). As stated before, declarations tell the computer that this function exists somewhere. Special to the case of functions, though, it also tells the computer what parameters (things like `const bool forward`) the function expects, the parameter types (like `bool` and `float`), and the parameter names (like `forward`,`backward`, and `speed`).\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This is a helper function declaration included in the template. It serves to show you the structure of helper functions and how you'll write them. In the case of motor group helper functions, they'll normally be structured to take two button inputs (in our case they're the forward and backward parameters) and one speed value (in our case it's called speed). As stated before, declarations tell the computer that this function exists somewhere. Special to the case of functions, though, it also tells the computer what parameters (things like `const bool forward`) the function expects, the parameter types (like `bool` and `float`), and the parameter names (like `forward`,`backward`, and `speed`).\
 \
 Change the name of this helper function to something fitting for what your declared motor group is going to do, something like `liftGroupControls`,`clawGroupControls`, or `intakeGroupControls`. Then we need to make sure the parameters make sense, ask "does this motor move your part forward/backward, up/down, in/out, open/close, etc?" Once you've decided, change the names of `forward` and `backward` to match your function. Then navigate to your `helpers.cpp` and find the line that looks like\
 `void motorGroupHelper1(const bool forward, const bool backward, const float speed) {`\
-**Explanation:** This is the helper function's matching definition. Notice it has the same name and contains the same parameter types in the same order as the original declaration, this is what allows the computer to recognize them as the same function. They work together to tell the computer what this function is (declaration) and what it does (definition). We need to make sure we do the same thing and replicate our new name and function parameter names. Finally, the opening curly brackets (This: "{") tell the computer that everything between it and the closing curly bracket (This: "}") is part of our function's code.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This is the helper function's matching definition. Notice it has the same name and contains the same parameter types in the same order as the original declaration, this is what allows the computer to recognize them as the same function. They work together to tell the computer what this function is (declaration) and what it does (definition). We need to make sure we do the same thing and replicate our new name and function parameter names. Finally, the opening curly brackets (This: "{") tell the computer that everything between it and the closing curly bracket (This: "}") is part of our function's code.\
 \
 Change the name from `motorGroupHelper1` to match the name in your `helpers.hpp` folder, then change the `forward`/`backward` to the new names you picked in your `helpers.hpp`. Some examples are as follows:\
 **1. Lift system which moves up/down**
@@ -970,7 +969,7 @@ In helpers.cpp:
 \
 Once you've finished that, you're going to scroll further down in your `helpers.cpp` file until you find the `motorControls` function, which should look like\
 `void motorGroupControls(const struct motorGroupControlOptions& options, const struct motorGroupSpeedOptions& speedOptions) {`\
-**Explanation:** This is the larger motorGroupControls function just to keep later things grouped into one area, you should never touch its definition line (the one above). The function parameters may be new to you, a structure (struct) is a large blueprint which allows us to input multiple related values and assign them defaults. More details on structs will be found later on.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This is the larger motorGroupControls function just to keep later things grouped into one area, you should never touch its definition line (the one above). The function parameters may be new to you, a structure (struct) is a large blueprint which allows us to input multiple related values and assign them defaults. More details on structs will be found later on.\
 \
 Inside of it, you should find something similar to the following:
 ```
@@ -980,7 +979,7 @@ motorGroupHelper1(
     speedOptions.NA4
 );
 ```
-**Explanation:** This is where we call the motorGroupHelper1 function that we've just customized to our own liking. While formatted on multiple lines, you can imagine it as if the parameters were all on one line. As stated earlier, parameters one and two were buttons, so what is happening here is as follows: we pull `options.NA7` from the struct (which will eventually be renamed and assigned a button on the controller) and pass it into the buttonStatus function, the buttonStatus function will then return a boolean[^3] value based on the state of the button. We then repeat these steps for the second parameter. The third parameter doesn't require the buttonStatus function because it's a speed value.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This is where we call the motorGroupHelper1 function that we've just customized to our own liking. While formatted on multiple lines, you can imagine it as if the parameters were all on one line. As stated earlier, parameters one and two were buttons, so what is happening here is as follows: we pull `options.NA7` from the struct (which will eventually be renamed and assigned a button on the controller) and pass it into the buttonStatus function, the buttonStatus function will then return a boolean[^3] value based on the state of the button. We then repeat these steps for the second parameter. The third parameter doesn't require the buttonStatus function because it's a speed value.\
 \
 This must be renamed to the same name as your new function, to do this, simply replace `motorGroupHelper1` with your new function name. This will be where your function is called and soon will run a program. But for now, you've made a helper function!
 **Example:**
@@ -1059,7 +1058,7 @@ void liftGroupControls(const bool up, const bool down, const float speed) {
     liftGroup.brake();
 }
 ```
-**Explanation:** Notice what's happening here, we're asking if our function parameters are true or false. The `if (up)` line asks if the `up` boolean (our button's status) is set to true or false. If it is, then it tells the motor to spin, crucially, the `return;` line keeps the other code from running. Right now, the return line is mostly used to avoid the `liftGroup.brake();` line, keeping our motor group from immediately stopping.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** Notice what's happening here, we're asking if our function parameters are true or false. The `if (up)` line asks if the `up` boolean (our button's status) is set to true or false. If it is, then it tells the motor to spin, crucially, the `return;` line keeps the other code from running. Right now, the return line is mostly used to avoid the `liftGroup.brake();` line, keeping our motor group from immediately stopping.\
 **Notice:** Again, your code may look slightly different or have different names, that's okay. However, if your code isn't working as desired, follow the example's steps.\
 \
 Now you've written a simple program inside your helper function! But to make it run, we have to define motor controls.\
@@ -1125,7 +1124,7 @@ struct motorControlOptions {
     std::optional<pros::controller_digital_e_t> NA12 = std::nullopt;
 };
 ```
-**Explanation:** Remember those `options.NA1`/`options.NA2` lines from the helpers.cpp file? This is where they come from. This is a structure (when we make them, we only write struct) and it allows us to create a large input of multiple data types, these values are called members. In our case, all of these data types are the same because they're all going to be buttons. The `= std::nullopt` tells us that the value will be defaulted to nothing unless we tell it otherwise. In a moment, we'll overwrite the default with controller buttons.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** Remember those `options.NA1`/`options.NA2` lines from the helpers.cpp file? This is where they come from. This is a structure (when we make them, we only write struct) and it allows us to create a large input of multiple data types, these values are called members. In our case, all of these data types are the same because they're all going to be buttons. The `= std::nullopt` tells us that the value will be defaulted to nothing unless we tell it otherwise. In a moment, we'll overwrite the default with controller buttons.\
 **Note:** For these, we can similarly delete and add more as needed, though, any that are deleted need to be removed everywhere. (Hint: `main.cpp` and `helpers.cpp` both have references to `NA1` through `NA6`).\
 \
 These will soon be our new controls for our intake helper function. To do this, move back to `helpers.cpp` and scroll down to the `motorGroupControls` function, you should see something like:
@@ -1152,7 +1151,7 @@ void motorControls(const struct motorGroupControlOptions& options, const struct 
     [Other code here]
 }
 ```
-**Explanation:** You know our `liftGroupControls` function and how we declared a boolean named `up` and then called it? We're doing something very similar here. Structures (structs) have many related variables, so writing only the structure's name when calling it wouldn't be useful. To call the specific values of the struct, we call the struct by name (our struct names are `options` and `speedOptions`) and then put a period and the specific struct value we're calling. In our case, the 2 struct values we're calling for our intake helper function are the `liftGroupUp` button and `liftGroupDown` button. Putting the notation together, we get `options.liftGroupUp` and `options.liftGroupDown`.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** You know our `liftGroupControls` function and how we declared a boolean named `up` and then called it? We're doing something very similar here. Structures (structs) have many related variables, so writing only the structure's name when calling it wouldn't be useful. To call the specific values of the struct, we call the struct by name (our struct names are `options` and `speedOptions`) and then put a period and the specific struct value we're calling. In our case, the 2 struct values we're calling for our intake helper function are the `liftGroupUp` button and `liftGroupDown` button. Putting the notation together, we get `options.liftGroupUp` and `options.liftGroupDown`.\
 \
 You've now told your code which values to use through more clarified naming conventions! However, the controls haven't actually been defined yet. To do this, go your `main.cpp` file and scroll until you find the `motorGroupControls` function in main, it should look as follows:
 ```
@@ -1216,7 +1215,7 @@ motorGroupControls({
     .NA3 = 127
 });
 ```
-**Explanation:** Earlier, we made `liftGroupUp` and `liftGroupDown` part of our struct, now we need to tell our function that they're going to be buttons in the controller (remember earlier we saw that they're all defaulted to `std::nullopt`). Also notice how only up to `.NA6` is written, earlier you saw that the struct has up to `.NA12`. The reasoning is that the struct has defaults already given, so if you delete `.NA3` through `.NA6` everything would still work since they were also defaulted to `std::nullopt` in the struct definition. Similarly to the extra motor group helper functions (`motorGroupHelper2` and `motorGroupHelper3`), if you don't use these other NA values, they can be deleted in the struct definition (Hint: The large code block in helpers.hpp is the struct definition, struct definitions are different and go in header files).\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** Earlier, we made `liftGroupUp` and `liftGroupDown` part of our struct, now we need to tell our function that they're going to be buttons in the controller (remember earlier we saw that they're all defaulted to `std::nullopt`). Also notice how only up to `.NA6` is written, earlier you saw that the struct has up to `.NA12`. The reasoning is that the struct has defaults already given, so if you delete `.NA3` through `.NA6` everything would still work since they were also defaulted to `std::nullopt` in the struct definition. Similarly to the extra motor group helper functions (`motorGroupHelper2` and `motorGroupHelper3`), if you don't use these other NA values, they can be deleted in the struct definition (Hint: The large code block in helpers.hpp is the struct definition, struct definitions are different and go in header files).\
 \
 Now download it and test it! Does holding your first [button](#pros-controller-button-library) move it forward/up/in (our example should be up) and your second [button](#pros-controller-button-library) moves it backward/down/out (our example should be down)? If so, you've successfully coded a working helper function with defined controls!
 >[!NOTE]
@@ -1354,11 +1353,11 @@ This section will focus on pneumatics and what you can do with them, extras may 
 ### Define your pneumatics
 Similar to earlier, we're now going to define our pneumatic parts. Navigate back to `globals.hpp` and find the motors lines similar to\
 `extern pros::adi::Pneumatics Pneumatic1;`\
-**Explanation:** This is the same idea as the motor declaration from earlier. It's telling the computer that a pneumatic named Pneumatic1 exists and is defined elsewhere. Notice how we call `pros::adi::Pneumatics` instead of `pros::Motor`.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This is the same idea as the motor declaration from earlier. It's telling the computer that a pneumatic named Pneumatic1 exists and is defined elsewhere. Notice how we call `pros::adi::Pneumatics` instead of `pros::Motor`.\
 \
 These will be pneumatic pistons on your robot. To start, let's change the pneumatic's name from `Pneumatic1` to something on your robot, try replacing it with `clawToggle` or `intakeToggle`. Now navigate back to the `globals.cpp` file and find the line that looks like\
 `pros::adi::Pneumatics Pneumatic1('A', startRetracted);`\
-**Explanation:** Pneumatic definitions are also very similar to motor definitions, notice it's in the same format but the type has changed to `pros::adi::Pneumatics` just like the earlier declaration. Unlike motors, pneumatics use a single capital letter as input for their port. This line declares a pneumatic named Pneumatic1 in port A. It also details if the pneumatic starts extended; in our case, it doesn't because we've written `startRetracted`. Different from motors, you don't flip pneumatic directions in the code, you flip the hoses attached to the pneumatic.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** Pneumatic definitions are also very similar to motor definitions, notice it's in the same format but the type has changed to `pros::adi::Pneumatics` just like the earlier declaration. Unlike motors, pneumatics use a single capital letter as input for their port. This line declares a pneumatic named Pneumatic1 in port A. It also details if the pneumatic starts extended; in our case, it doesn't because we've written `startRetracted`. Different from motors, you don't flip pneumatic directions in the code, you flip the hoses attached to the pneumatic.\
 \
 Now let's define our new pneumatic. Give it a port letter and choose `startExtended` or `startRetracted`. For our example, we'll pick to start retracted. Our final should look something like the following:
 ```
@@ -1374,11 +1373,11 @@ In globals.cpp:
 ### Making pneumatic helper functions
 Navigate to `helpers.hpp` and find the line which says\
 `void pneumaticHelper1(const bool out, const bool in);`\
-**Explanation:** This is a helper function declaration included in the template. It serves to show you the structure of helper functions and how you'll write them. In the case of motor helper functions, they'll normally be structured to take two button inputs (in our case they're the in and out parameters). As stated before, declarations tell the computer that this function exists somewhere. Special to the case of functions, though, it also tells the computer what parameters (things like `const bool in`) the function expects, the parameter types (like `bool`), and the parameter names (like `in` and `out`).\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This is a helper function declaration included in the template. It serves to show you the structure of helper functions and how you'll write them. In the case of motor helper functions, they'll normally be structured to take two button inputs (in our case they're the in and out parameters). As stated before, declarations tell the computer that this function exists somewhere. Special to the case of functions, though, it also tells the computer what parameters (things like `const bool in`) the function expects, the parameter types (like `bool`), and the parameter names (like `in` and `out`).\
 \
 Change the name of this helper function to something fitting for what your declared motor is going to do, something like `clawToggleControls` or `intakeToggleControls`. Then we need to make sure the parameters make sense, ask "does this pneumatic move your part in/out, up/down, toggle, etc?" Once you've decided, change the names of `in` and `out` to match your function. Then navigate to your `helpers.cpp` and find the line that looks like\
 `void pneumaticHelper1(const bool out, const bool in) {`\
-**Explanation:** This is the helper function's matching definition. Notice it has the same name and contains the same parameter types in the same order as the original declaration, this is what allows the computer to recognize them as the same function. They work together to tell the computer what this function is (declaration) and what it does (definition). We need to make sure we do the same thing and replicate our new name and function parameter names. Finally, the opening curly brackets (This: "{") tell the computer that everything between it and the closing curly bracket (This: "}") is part of our function's code.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This is the helper function's matching definition. Notice it has the same name and contains the same parameter types in the same order as the original declaration, this is what allows the computer to recognize them as the same function. They work together to tell the computer what this function is (declaration) and what it does (definition). We need to make sure we do the same thing and replicate our new name and function parameter names. Finally, the opening curly brackets (This: "{") tell the computer that everything between it and the closing curly bracket (This: "}") is part of our function's code.\
 \
 Change the name from `pneumaticHelper1` to match the name in your `helpers.hpp` folder, then change the `in`/`out` to the new names you picked in your `helpers.hpp`. Some examples are as follows:\
 **Examples:**\
@@ -1406,7 +1405,7 @@ In helpers.cpp:
 \
 Once you've finished that, you're going to scroll further down in your `helpers.cpp` file until you find the `pneumaticControls` function, which should look like\
 `void pneumaticControls(const struct pneumaticControlOptions& options) {`\
-**Explanation:** This is the larger pneumaticControls function just to keep later things grouped into one area, you should never touch its definition line (the one above). The function parameters may be new to you, a structure (struct) is a large blueprint which allows us to input multiple related values and assign them defaults. More details on structs will be found later on.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This is the larger pneumaticControls function just to keep later things grouped into one area, you should never touch its definition line (the one above). The function parameters may be new to you, a structure (struct) is a large blueprint which allows us to input multiple related values and assign them defaults. More details on structs will be found later on.\
 \
 Inside of it, you should find something similar to the following:
 ```
@@ -1415,7 +1414,7 @@ pneumaticHelper1(
     buttonStatus(options.NA2),
 );
 ```
-**Explanation:** This is where we call the pneumaticHelper1 function that we've just customized to our own liking. While formatted on multiple lines, you can imagine it as if the parameters were all on one line. As stated earlier, parameters one and two were buttons, so what is happening here is as follows: we pull `options.NA1` from the struct (which will eventually be renamed and assigned a button on the controller) and pass it into the buttonStatus function, the buttonStatus function will then return a boolean[^3] value based on the state of the button. We then repeat these steps for the second parameter.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** This is where we call the pneumaticHelper1 function that we've just customized to our own liking. While formatted on multiple lines, you can imagine it as if the parameters were all on one line. As stated earlier, parameters one and two were buttons, so what is happening here is as follows: we pull `options.NA1` from the struct (which will eventually be renamed and assigned a button on the controller) and pass it into the buttonStatus function, the buttonStatus function will then return a boolean[^3] value based on the state of the button. We then repeat these steps for the second parameter.\
 \
 This must be renamed to the same name as your new function, to do this, simply replace `pneumaticHelper1` with your new function name. This will be where your function is called and soon will run a program. But for now, you've made a helper function!\
 \
@@ -1528,7 +1527,7 @@ struct pneumaticControlOptions {
     std::optional<pros::controller_digital_e_t> NA12 = std::nullopt;
 };
 ```
-**Explanation:** Remember those `options.NA1`/`options.NA2` lines from the helpers.cpp file? This is where they come from. This is a structure (when we make them, we only write struct) and it allows us to create a large input of multiple data types, these values are called members. In our case, all of these data types are the same because they're all going to be buttons. The `= std::nullopt` tells us that the value will be defaulted to nothing unless we tell it otherwise. In a moment, we'll overwrite the default with controller buttons.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** Remember those `options.NA1`/`options.NA2` lines from the helpers.cpp file? This is where they come from. This is a structure (when we make them, we only write struct) and it allows us to create a large input of multiple data types, these values are called members. In our case, all of these data types are the same because they're all going to be buttons. The `= std::nullopt` tells us that the value will be defaulted to nothing unless we tell it otherwise. In a moment, we'll overwrite the default with controller buttons.\
 **Note:** For these, we can similarly delete and add more as needed, though, any that are deleted need to be removed everywhere. (Hint: `main.cpp` and `helpers.cpp` both have references to `NA1` through `NA6`).\
 \
 These will soon be our new controls for our claw helper function. To do this, move back to `helpers.cpp` and scroll down to the `pneumaticControls` function, you should see something like:
@@ -1554,7 +1553,7 @@ void pneumaticControls(const struct pneumaticControlOptions& options) {
     [Other code here]
 }
 ```
-**Explanation:** You know our `clawToggleControls` function and how we declared a boolean named `open` and then called it? We're doing something very similar here. Structures (structs) have many related variables, so writing only the structure's name when calling it wouldn't be useful. To call the specific values of the struct, we call the struct by name (our struct name is `options`) and then put a period and the specific struct value we're calling. In our example's case, the 2 struct values we're calling for our claw helper function are the `clawOpen` button and `clawClose` button. Putting the notation together, we get `options.clawOpen` and `options.clawClose`.\
+&nbsp;&nbsp;&nbsp;&nbsp;**Explanation:** You know our `clawToggleControls` function and how we declared a boolean named `open` and then called it? We're doing something very similar here. Structures (structs) have many related variables, so writing only the structure's name when calling it wouldn't be useful. To call the specific values of the struct, we call the struct by name (our struct name is `options`) and then put a period and the specific struct value we're calling. In our example's case, the 2 struct values we're calling for our claw helper function are the `clawOpen` button and `clawClose` button. Putting the notation together, we get `options.clawOpen` and `options.clawClose`.\
 \
 You've now told your code which values to use through more clarified naming conventions! Though, the controls haven't actually been defined yet. To do this, go your `main.cpp` file and scroll until you find the `pneumaticControls` function in main, it should look as follows:
 ```
