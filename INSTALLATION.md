@@ -2,6 +2,7 @@
 ***
 
 This installation guide is setup for an install using VSCode + github + git. As such, a [Github account](https://github.com/signup) will be required. Alternate configurations using different code editors, software-hosting platforms, and version control managers will work, but as of now we only provide documentation on setting up this configuration, as it is arguably the most widely-used and easiest to setup.
+Currently, we only provide only detailed instructions for Windows users.
 
 ## Installing VSCode
 >[!CAUTION]
@@ -36,9 +37,18 @@ This installation guide is setup for an install using VSCode + github + git. As 
 >[!CAUTION]
 >These steps are from Windows installation, MacOS users may need to adapt some names for Mac apps.
 
+### Method 1: Using the Github CLI
+ - This method is slightly more advanced than the other two, but it requires the least amount of steps
+1. Create a [github account](https://github.com/signup) if you haven't already
+2. Download and install the [Github CLI](https://cli.github.com/). The easiest installation method is via `Windows - Download MSI` in the dropdown menu.
+3. Create a folder for the repository to live in.
+4. Run `gh repo fork Jacob-Calhoun/VexV5-Pros-Lemlib-Template`
+5. You should be prompted to clone the repository. Type 'Y' and hit enter. If not, run 'gh repo clone [your_username]/VexV5-Pros-Lemlib-Template'
+6. Run `git remote remove upstream`
+7. You should be all set. You can verify by running `git remote -v` and ensuring YOUR username is the origin, and running `git status` to ensure the repository is recognized by git.
 
-### Method 1: Installing the .zip folder and making your own repo
-1. Make a github account
+### Method 2: Installing the .zip folder and making your own repo
+1. Create a [github account](https://github.com/signup) if you haven't already
 2. Go to "My repositories"
 3. Click "Create"
 4. Give whatever name desired, turn off README option
@@ -61,8 +71,8 @@ This installation guide is setup for an install using VSCode + github + git. As 
 21. Type `git branch -M main` and hit enter
 22. Type `git push -u origin main --force` and hit enter
 
-### Method 2: Cloning the repo and changing the origin to your repo
-1. Make a github account
+### Method 3: Cloning the repo and changing the origin to your repo
+1. Create a [github account](https://github.com/signup) if you haven't already
 2. Go to "My repositories"
 3. Click "Create"
 4. Give whatever name desired, turn off README option
@@ -104,7 +114,7 @@ This installation guide is setup for an install using VSCode + github + git. As 
 4. Material Icon Theme
 
 ## Installing the required PROS CLI & Toolchain
-1. Please follow [this link for installing on Windows](https://pros.cs.purdue.edu/v5/getting-started/windows.html) for complete instructions
+1. Please follow [this link](https://pros.cs.purdue.edu/v5/getting-started/index.html#installation-guides) and select your platform for complete instructions
 2. Open terminal once more and run `pros build-compile-commands`
 3. Once those directions are followed, please close the folder and then VSCode itself
 4. Reopen both, everything should begin working
