@@ -1,0 +1,34 @@
+#include "globals.hpp"
+
+//Variables
+    extern float drivetrainSpeedConstant;
+    extern float currentDriveSpeedMultiplier;
+//Structs
+    struct motorPIDValues {
+        double kP = 1;
+        double kI = 0;
+        double kD = 0.1;
+        double maxSpeed = 127.0;
+        double minSpeed = 0.0;
+    };
+
+    struct motorPIDConditions {
+        bool isAnyExitCondition = true;
+        std::optional<double> errorExitCondition = 5;
+        std::optional<int> timeoutExitCondition = 10000;
+    };
+
+    struct motorPIDSensor {
+        pros::Rotation *rotationSensor = nullptr;
+        pros::Motor *motorSensor = nullptr;
+    };
+//Enums for classes
+    enum class buttonPressTypes {
+        HELD,
+        NEW_PRESS,
+        NEW_RELEASE
+    };
+//Functions
+    double motorVelocity(int givenVelocity);
+    float drivetrainSpeedModifier(const std::optional<pros::controller_digital_e_t>& button = std::nullopt, const bool& invertedSpeed = false);
+    bool buttonStatus(const std::optional<pros::controller_digital_e_t>& button, const buttonPressTypes& pressType = buttonPressTypes::HELD);
