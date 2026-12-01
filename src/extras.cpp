@@ -8,8 +8,8 @@
 Motor velocity conversion
 mostly for my own simplification
 */
-	double motorVelocity(int givenVelocity) {
-	    return (std::max(std::min(((givenVelocity * 127) / 100), 127), -127));
+	double motorVelocity(double givenVelocity) {
+	    return (std::max(std::min(((givenVelocity * 127.0) / 100.0), 127.0), -127.0));
 	}
 
 /*

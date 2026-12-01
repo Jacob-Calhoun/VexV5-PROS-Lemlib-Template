@@ -37,7 +37,7 @@
         pros::Motor *motorSensor = nullptr;
     };
 //Functions
-    double motorVelocity(int givenVelocity);
+    double motorVelocity(double givenVelocity);
     float drivetrainSpeedModifier(const std::optional<pros::controller_digital_e_t>& button = std::nullopt, const bool& invertedSpeed = false);
     bool buttonStatus(const std::optional<pros::controller_digital_e_t>& button, const buttonPressTypes& pressType = buttonPressTypes::HELD);
     bool exitConditionPID(const double desiredPosition, const int time, const motorPIDSensor sensor, const motorPIDConditions exitConditions);

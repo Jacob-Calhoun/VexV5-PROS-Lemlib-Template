@@ -1946,7 +1946,7 @@ Now navigate to `helpers.cpp` and near the top should be something like\
 This is the second value of the drive speed, it should be between 0 and 1 at all times. Set it to whatever value you like. Now download the code using [the download section](#downloading-code) and test it.
 
 ### motorVelocity function
-The motorVelocity function is a function which takes `motor.move();` values in the -127 to 127 domain and restructures them into the -100 to 100 domain, effectively making your entered value a percentage rather than a standalone number. It has one restriction, it only takes integer values, but you normally shouldn't need decimal percentage values. To use it, rather than writing `motor.move(127);` you would write `motor.move(motorVelocity(100));`. While it does seem annoying, it can come in handy for autonomous and other functions. Unlike some other functions, if this function is written, you **have** to provide a parameter.\
+The motorVelocity function is a function which takes `motor.move();` values in the -127 to 127 domain and restructures them into the -100 to 100 domain, effectively making your entered value a percentage rather than a standalone number. To use it, rather than writing `motor.move(127);` you would write `motor.move(motorVelocity(n));` (where `-100<=n<=100`). While it does seem annoying, it can come in handy for autonomous and other functions. Unlike some other functions, if this function is written, you **have** to provide a parameter.\
 **Note: Because this function is meant to return a value, you should normally only call it inside the .move**
 
 ## PID explained
