@@ -102,9 +102,10 @@ This section will give directions on how to install the needed programs and the 
 
 ## Installing the required PROS CLI & Toolchain
 1. Please follow [this link for installing on Windows](https://pros.cs.purdue.edu/v5/getting-started/windows.html) or [this link for installing for MacOS](https://pros.cs.purdue.edu/v5/getting-started/macos.html) to be given the directions on what to do
-2. Open terminal once more and run `pros build-compile-commands`
-3. Once those directions are followed, please close the folder and then VSCode itself
-4. Reopen both, everything should begin working
+2. Open terminal and run `pros make clean`
+3. Once that process completes, run `pros build-compile-commands`
+4. Once those directions are followed, please close the folder and then VSCode itself
+5. Reopen both, everything should begin working
 >[!CAUTION]
 >Currently, there can be issues where clangd says things are wrong and highlights them red, it CAN be incorrect. If you are unsure about clangd's error message, type `pros build` into your terminal and see if you get an error. If not, your code is fine.
 
