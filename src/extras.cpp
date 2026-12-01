@@ -68,6 +68,12 @@ then asks which type of button press we want
             return false;
         }
 
+        for (const buttonInput& button : exitConditions.buttonsExitCondition) {
+            if (buttonStatus(button.button, button.pressType)) {
+                return false;
+            }
+        }
+
         if (exitConditions.errorExitCondition) {
             double currentPosition = 0;
             if (sensor.rotationSensor) {

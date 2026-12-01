@@ -7,6 +7,7 @@
 #include <string>
 #include <algorithm>
 #include <optional>
+#include <vector>
 
 //Variables
     extern const bool startExtended;

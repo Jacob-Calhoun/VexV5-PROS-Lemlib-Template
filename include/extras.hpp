@@ -1,8 +1,16 @@
 #include "globals.hpp"
+#include "pros/misc.h"
+#include "pros/misc.hpp"
 
 //Variables
     extern float drivetrainSpeedConstant;
     extern float currentDriveSpeedMultiplier;
+//Enums for classes
+    enum class buttonPressTypes {
+        HELD,
+        NEW_PRESS,
+        NEW_RELEASE
+    };
 //Structs
     struct motorPIDValues {
         double kP = 1;
@@ -11,22 +19,22 @@
         double maxSpeed = 127.0;
         double minSpeed = 0.0;
     };
+    
+    struct buttonInput {
+        pros::controller_digital_e_t button;
+        buttonPressTypes pressType = buttonPressTypes::HELD;
+    };
 
     struct motorPIDConditions {
         bool isAnyExitCondition = true;
         std::optional<double> errorExitCondition = 5;
         std::optional<int> timeoutExitCondition = 10000;
+        std::vector<buttonInput> buttonsExitCondition = {};
     };
 
     struct motorPIDSensor {
         pros::Rotation *rotationSensor = nullptr;
         pros::Motor *motorSensor = nullptr;
-    };
-//Enums for classes
-    enum class buttonPressTypes {
-        HELD,
-        NEW_PRESS,
-        NEW_RELEASE
     };
 //Functions
     double motorVelocity(int givenVelocity);
