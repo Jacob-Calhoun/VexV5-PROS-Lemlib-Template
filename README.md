@@ -1,4 +1,4 @@
-Hello! This file contains all the directions that should get you started and teach you how to use the template!
+Hello! For those looking for directions on this template, please navigate to [our wiki](https://github.com/Jacob-Calhoun/VexV5-PROS-Lemlib-Template/wiki)
 
 # Getting set up
 This section will give directions on how to install the needed programs and the template itself so you can begin working.
