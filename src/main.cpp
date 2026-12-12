@@ -93,8 +93,8 @@ ASSET(example_txt); // '.' replaced with "_" to make c++ happy
  * This is an example autonomous routine which demonstrates a lot of the features LemLib has to offer
  */
 void autonomous() {
-    if (autonFunctions[autonSelection + autonSelectionScrollAmount] != nullptr) {
-	    autonFunctions[autonSelection + autonSelectionScrollAmount]();
+    if (autonFunctions != nullptr && (*autonFunctions)[autonSelection + autonSelectionScrollAmount] != nullptr) {
+	    (*autonFunctions)[autonSelection + autonSelectionScrollAmount]();
     }
 }
 
@@ -117,8 +117,7 @@ void opcontrol() {
             .NA3 = std::nullopt,
             .NA4 = std::nullopt,
             .NA5 = std::nullopt,
-            .NA6 = std::nullopt,
-
+            .NA6 = std::nullopt
 		},{
 			//Speed options for the motors
 			//remove entire line for default speed of 100% for said motor
@@ -135,7 +134,7 @@ void opcontrol() {
             .NA3 = std::nullopt,
             .NA4 = std::nullopt,
             .NA5 = std::nullopt,
-            .NA6 = std::nullopt,
+            .NA6 = std::nullopt
 
 		},{
 			//Speed options for the motor groups
