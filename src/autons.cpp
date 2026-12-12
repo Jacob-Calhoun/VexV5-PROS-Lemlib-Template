@@ -1,16 +1,53 @@
 #include "autons.hpp"
-#include "helpers.hpp"
 
-//Auton functions
-    //Route 1
-        void autonRoute1() {
+//Red side
+   void redSide1 () {
 
-        }
-    //Route 2
-        void autonRoute2() {
-            
-        }
-    //Route 3
-        void autonRoute3() {
-            
-        }
+   }
+   
+   void redSide2 () {
+
+   }
+
+   void redSide3 () {
+
+   }
+
+//Blue side
+    void blueSide1 () {
+
+    }
+
+    void blueSide2 () {
+
+    }
+
+    void blueSide3 () {
+
+    }
+
+//Skills
+   void skills1 () {
+
+   }
+
+   void skills2 () {
+
+   }
+
+   void skills3 () {
+
+   }
+
+//Testing
+    void testing1() {
+
+    }
+
+    void testing2() {
+
+    }
+
+    void testing3 () {
+
+    }
