@@ -1,5 +1,6 @@
 #include "globals.hpp"
 #include "helpers.hpp"
+#include "autonOptions.hpp"
 
 //Classes
     enum class teamColor {
@@ -13,20 +14,8 @@
     extern int autonSelection;
     extern int autonSelectionScrollAmount;
     extern int teamSelection;
+    extern bool autonSelected;
     extern teamColor selectedTeamColor;
-    extern std::array<std::string, 10>* autonFunctionNames;
-    extern void (*(*autonFunctions)[])();
-//Arrays
-    extern std::array<std::string, 5> teamOptions;
-    extern std::array<teamColor, 5> teamColors;
-    extern std::array<std::string, 10> redAutons;
-    extern std::array<std::string, 10> blueAutons;
-    extern std::array<std::string, 10> skillsAutons;
-    extern std::array<std::string, 10> testingAutons;
-    extern void (*autonRedFunctions[])();
-    extern void (*autonBlueFunctions[])();
-    extern void (*autonSkillsFunctions[])();
-    extern void (*autonTestingFunctions[])();
 //Structs
     struct autonSelectorOptions {
         /*
@@ -36,12 +25,23 @@
         std::optional<pros::controller_digital_e_t> moveSelectionUp = std::nullopt;
         std::optional<pros::controller_digital_e_t> moveSelectionDown = std::nullopt;
         std::optional<pros::controller_digital_e_t> select = pros::E_CONTROLLER_DIGITAL_A;
+        std::optional<pros::controller_digital_e_t> backOut = std::nullopt;
     };
+    struct autonCategoryStruct {
+        std::string name;
+        teamColor color;
+        int amount;
+        std::vector<std::string> autonCategoryNames;
+        std::vector<functionPointer> autonCategoryFunctions;
+    };
+//Vectors
+    extern std::vector<autonCategoryStruct> autonCategoryOptions;
 //Functions
+    void clear0AutonCategories ();
     void printTeamSelection ();
-    void printAutons(std::array<std::string, 10> autons);
     void teamSelectionUp(bool button);
     void teamSelectionDown(bool button);
-    void autonSelectionUp(bool button, std::array<std::string, 10> autons);
-    void autonSelectionDown(bool button, std::array<std::string, 10> autons);
+    void printAutons(std::vector<std::string>& autons);
+    void autonSelectionUp(bool button, std::vector<std::string>& autons);
+    void autonSelectionDown(bool button, std::vector<std::string>& autons);
     void autonSelector(const struct autonSelectorOptions& options = {});

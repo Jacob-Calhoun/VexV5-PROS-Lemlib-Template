@@ -93,8 +93,8 @@ ASSET(example_txt); // '.' replaced with "_" to make c++ happy
  * This is an example autonomous routine which demonstrates a lot of the features LemLib has to offer
  */
 void autonomous() {
-    if (autonFunctions != nullptr && (*autonFunctions)[autonSelection + autonSelectionScrollAmount] != nullptr) {
-	    (*autonFunctions)[autonSelection + autonSelectionScrollAmount]();
+    if (autonSelected && autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection+autonSelectionScrollAmount] != nullptr) {
+	    autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection+autonSelectionScrollAmount]();
     }
 }
 
