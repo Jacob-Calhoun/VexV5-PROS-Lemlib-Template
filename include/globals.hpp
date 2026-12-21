@@ -1,13 +1,13 @@
 
+#pragma once
 #include "api.h"
 #include "lemlib/api.hpp"
-#include "mvlib/Optional/lemlib.hpp"
-#include "pros/motor_group.hpp"
 #include <array>
 #include <string>
 #include <algorithm>
 #include <optional>
-#include <vector>
+#include <unordered_map>
+#include <initializer_list>
 
 //Variables
     extern const bool startExtended;

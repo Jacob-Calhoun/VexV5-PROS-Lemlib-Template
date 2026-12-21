@@ -1,7 +1,6 @@
 #pragma once
 #include "globals.hpp"
 #include "extras.hpp"
-#include "pros/misc.h"
 
 //Variables
     extern bool isIntaking;

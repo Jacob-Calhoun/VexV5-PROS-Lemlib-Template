@@ -6,7 +6,7 @@
     extern float drivetrainSpeedConstant;
     extern float currentDriveSpeedMultiplier;
 //Enums for classes
-    enum class buttonPressTypes {
+    enum class ButtonPressTypes {
         HELD,
         NEW_PRESS,
         NEW_RELEASE
@@ -22,7 +22,7 @@
     
     struct buttonInput {
         pros::controller_digital_e_t button;
-        buttonPressTypes pressType = buttonPressTypes::HELD;
+        ButtonPressTypes pressType = ButtonPressTypes::HELD;
     };
 
     struct motorPIDConditions {
@@ -38,8 +38,9 @@
     };
 //Functions
     double motorVelocity(double givenVelocity);
+    void clearlcdLines (int start = 0, int end = 7);
     float drivetrainSpeedModifier(const std::optional<pros::controller_digital_e_t>& button = std::nullopt, const bool& invertedSpeed = false);
-    bool buttonStatus(const std::optional<pros::controller_digital_e_t>& button, const buttonPressTypes& pressType = buttonPressTypes::HELD);
+    bool buttonStatus(const std::optional<pros::controller_digital_e_t>& button, const ButtonPressTypes& pressType = ButtonPressTypes::HELD);
     bool exitConditionPID(const double desiredPosition, const int time, const motorPIDSensor sensor, const motorPIDConditions exitConditions);
     double returnP(const double desiredPosition, const double currentPosition);
     double returnI(const double previousI, const double previousPosition, const double currentPosition, const double desiredPosition);

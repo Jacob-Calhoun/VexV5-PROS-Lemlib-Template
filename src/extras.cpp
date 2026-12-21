@@ -42,13 +42,13 @@ ideal for better control when desired
 Checks if a button is pressed or even exists
 then asks which type of button press we want
 */
-    bool buttonStatus(const std::optional<pros::controller_digital_e_t>& button, const enum buttonPressTypes& pressType) {
+    bool buttonStatus(const std::optional<pros::controller_digital_e_t>& button, const enum ButtonPressTypes& pressType) {
         if (button) {
-            if (pressType == buttonPressTypes::NEW_PRESS) {
+            if (pressType == ButtonPressTypes::NEW_PRESS) {
                 return master.get_digital_new_press(*button);
             }
 
-            if (pressType == buttonPressTypes::NEW_RELEASE) {
+            if (pressType == ButtonPressTypes::NEW_RELEASE) {
                 return master.get_digital_new_release(*button);
             }
 
@@ -167,4 +167,13 @@ that the old task has ended by the new call
                     time += 25;
             }
             motor.brake();
+    }
+
+/*
+Clears lcd lines between given domain
+*/
+    void clearlcdLines (int start, int end) {
+            for (int i = std::max(start,0); i <= std::min(end,7); i++) {
+                pros::lcd::clear_line(i);
+            }
     }
