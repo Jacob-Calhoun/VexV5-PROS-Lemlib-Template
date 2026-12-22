@@ -34,12 +34,10 @@
  */
 #define PROS_USE_LITERALS
 
-#include "globals.hpp"
-#include "helpers.hpp"
-
 /**
  * You should add more #includes here
  */
+ #include "autonSelector.hpp"
 //#include "okapi/api.hpp"
 
 /**

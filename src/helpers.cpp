@@ -2,9 +2,6 @@
 #include "liblvgl/llemu.hpp"
 #include "pros/misc.h"
 
-//Variables
-    bool isIntaking = false;
-
 //motorHelper1
 void motorHelper1(const bool forward, const bool backward, const float speed) {
 

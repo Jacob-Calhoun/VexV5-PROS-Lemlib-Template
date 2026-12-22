@@ -10,8 +10,9 @@
 #include <initializer_list>
 
 //Variables
-    extern const bool startExtended;
-    extern const bool startRetracted;
+    constexpr bool startExtended = true;
+    constexpr bool startRetracted = false;
+
 //Controllers
     extern pros::Controller master;
 

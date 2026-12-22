@@ -3,12 +3,6 @@
 #include "pros/abstract_motor.hpp"
 #include "pros/motor_group.hpp"
 
-//Variables
-const bool startExtended = true;
-const bool startRetracted = false;
-
-//INTAKE IS THE FRONT
-
 //Controller
 	pros::Controller master(pros::E_CONTROLLER_MASTER);
 

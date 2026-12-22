@@ -1,7 +1,4 @@
 #include "main.h"
-#include "helpers.hpp"
-#include "autonSelector.hpp"
-#include "pros/misc.h"
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -42,14 +39,14 @@ void initialize() {
 		}
 	});
 
-    //Set encoder unit, brake mode, tare position, and zero position here
+    //Set motor encoder unit, brake mode, tare position, and zero position here
         Motor1.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
         Motor2.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
         Motor3.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
         Motor4.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
         Motor5.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
     
-    //Set encoder unit, brake mode, tare position, and zero position here
+    //Set motor group encoder unit, brake mode, tare position, and zero position here
         MotorGroup1.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
         MotorGroup2.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
         MotorGroup3.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
@@ -93,8 +90,6 @@ ASSET(example_txt); // '.' replaced with "_" to make c++ happy
 
 /**
  * Runs during auto
- *
- * This is an example autonomous routine which demonstrates a lot of the features LemLib has to offer
  */
 void autonomous() {
     if (autonSelected && autonCategoryOptions[categorySelection + categorySelectionScrollAmount].autonCategoryFunctions[autonSelection + autonSelectionScrollAmount] != nullptr) {
