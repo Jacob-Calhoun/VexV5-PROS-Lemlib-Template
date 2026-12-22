@@ -82,14 +82,14 @@
 //Functions (create more as needed)
     //Related to motors (use motorControls, do not remove it)
         void motorControls(const struct motorControlOptions& options = {}, const struct motorSpeedOptions& speedOptions = {});
-        void motorHelper1(const bool forward, const bool backward, const float speed);
-        void motorHelper2(const bool forward, const bool backward, const float speed);
-        void motorHelper3(const bool forward, const bool backward, const float speed);
+        void motorHelper1(const bool forward, const bool backward, const double speed);
+        void motorHelper2(const bool forward, const bool backward, const double speed);
+        void motorHelper3(const bool forward, const bool backward, const double speed);
     //Related to motor groups (use motorControls, do not remove it)
         void motorGroupControls(const struct motorGroupControlOptions& options = {}, const struct motorGroupSpeedOptions& speedOptions = {});
-        void motorGroupHelper1(const bool forward, const bool backward, const float speed);
-        void motorGroupHelper2(const bool forward, const bool backward, const float speed);
-        void motorGroupHelper3(const bool forward, const bool backward, const float speed);
+        void motorGroupHelper1(const bool forward, const bool backward, const double speed);
+        void motorGroupHelper2(const bool forward, const bool backward, const double speed);
+        void motorGroupHelper3(const bool forward, const bool backward, const double speed);
     //Related to pneumatics (use pneumaticControls, do not remove it)
         void pneumaticControls(const struct pneumaticControlOptions& options = {});
         void pneumaticHelper1(const bool out, const bool in);

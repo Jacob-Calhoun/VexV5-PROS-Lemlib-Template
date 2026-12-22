@@ -3,17 +3,17 @@
 #include "pros/misc.h"
 
 //motorHelper1
-void motorHelper1(const bool forward, const bool backward, const float speed) {
+void motorHelper1(const bool forward, const bool backward, const double speed) {
 
 }
 
 //motorHelper2
-void motorHelper2(const bool forward, const bool backward, const float speed) {
+void motorHelper2(const bool forward, const bool backward, const double speed) {
     
 }
 
 //motorHelper3
-void motorHelper3(const bool forward, const bool backward, const float speed) {
+void motorHelper3(const bool forward, const bool backward, const double speed) {
     
 }
 
@@ -43,17 +43,17 @@ assign controls in main.cpp
 	}
 
 //motorGroupHelper1
-    void motorGroupHelper1(const bool forward, const bool backward, const float speed) {
+    void motorGroupHelper1(const bool forward, const bool backward, const double speed) {
 
     }
 
 //motorGroupHelper2
-    void motorGroupHelper2(const bool forward, const bool backward, const float speed) {
+    void motorGroupHelper2(const bool forward, const bool backward, const double speed) {
         
     }
 
 //motorGroupHelper3
-    void motorGroupHelper3(const bool forward, const bool backward, const float speed) {
+    void motorGroupHelper3(const bool forward, const bool backward, const double speed) {
         
     }
 
