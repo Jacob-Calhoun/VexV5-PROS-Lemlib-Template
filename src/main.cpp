@@ -20,8 +20,12 @@ void initialize() {
 	// for more information on how the formatting for the loggers
 	// works, refer to the fmtlib docs
 
-	//Auton selection
-	  autonSelector();
+	// Auton selection
+	  autonSelector({
+        .moveSelectionUp = pros::E_CONTROLLER_DIGITAL_UP,
+        .moveSelectionDown = pros::E_CONTROLLER_DIGITAL_DOWN,
+        .backOut = pros::E_CONTROLLER_DIGITAL_B
+      });
 
 	// thread to for brain screen and position logging
 	pros::Task screenTask([&]() {
@@ -93,8 +97,8 @@ ASSET(example_txt); // '.' replaced with "_" to make c++ happy
  * This is an example autonomous routine which demonstrates a lot of the features LemLib has to offer
  */
 void autonomous() {
-    if (autonSelected && autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection+autonSelectionScrollAmount] != nullptr) {
-	    autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection+autonSelectionScrollAmount]();
+    if (autonSelected && autonCategoryOptions[categorySelection + categorySelectionScrollAmount].autonCategoryFunctions[autonSelection + autonSelectionScrollAmount] != nullptr) {
+	    autonCategoryOptions[categorySelection + categorySelectionScrollAmount].autonCategoryFunctions[autonSelection + autonSelectionScrollAmount]();
     }
 }
 
